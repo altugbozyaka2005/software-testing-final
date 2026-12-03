@@ -1,0 +1,71 @@
+# CI pipeline for WardRx (LO5). Runs on every push and pull request.
+# Stages go from fastest/cheapest to slowest, so a broken build fails early:
+#   1. static checks  ->  2. Jest tests + coverage gate  ->  3. UI acceptance + mutation (in parallel)
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+env:
+  STRICT_INVARIANTS: "1"   # a broken runtime safety invariant fails the build
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Lint (ESLint + security plugin)
+        run: npm run lint
+      - name: Known vulnerabilities in shipped dependencies
+        run: npm audit --omit=dev --audit-level=high
+
+  tests:
+    needs: static-checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Unit, integration, security, system and acceptance tests with coverage gate
+        run: npm run test:coverage   # fails if a focus file drops below its threshold in jest.config.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage-and-performance
+          path: |
+            reports/coverage
+            reports/performance.json
+
+  ui-acceptance:
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Nurse journey in a real browser (Google Chrome is preinstalled on the runner)
+        run: npm run test:ui
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: ui-acceptance-report, path: reports/ui-acceptance }
+
+  mutation:
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Mutation testing of the three domain focus files (fails below 75 %)
+        run: npm run test:mutation
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: mutation-report, path: reports/mutation }
