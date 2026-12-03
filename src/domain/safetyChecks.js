@@ -56,7 +56,7 @@ function prescriptionBlocks({ drug, patient, doseMg, frequencyHours, recommended
   // SAF-6 planned daily total. A dose every f hours puts ceil(24 / f) doses into
   // some rolling 24 h window (every 5 h -> 0, 5, 10, 15, 20 h = 5 doses).
   // floor() here under-counted and accepted unsafe schedules (defect D5).
-  const dosesPerDay = Math.floor(24 / frequencyHours);
+  const dosesPerDay = Math.ceil(24 / frequencyHours);
   const plannedDaily = doseMg * dosesPerDay;
   if (plannedDaily > drug.maxDailyMg) {
     out.push(v('MAX_DAILY_DOSE', BLOCK, `Planned ${plannedDaily} mg/day exceeds the maximum of ${drug.maxDailyMg} mg/day`));

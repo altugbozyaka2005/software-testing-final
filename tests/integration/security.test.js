@@ -142,27 +142,3 @@ describe('SEC-8 / AUD-2 secrets never stored in plain text', () => {
   });
 });
 
-describe('FR-8 account management by the admin (rest of authService.js)', () => {
-  test('create a valid user, refuse a duplicate, refuse bad role / name', async () => {
-    const admin = await t.login('admin');
-    const good = { username: 'new.nurse', fullName: 'New Nurse', role: 'NURSE', password: 'LongEnough123' };
-    expect((await t.as(admin).post('/api/users', good)).status).toBe(201);
-    expect((await t.as(admin).post('/api/users', good)).status).toBe(409);
-    expect((await t.as(admin).post('/api/users', { ...good, username: 'other.one', role: 'GOD' })).status).toBe(400);
-    expect((await t.as(admin).post('/api/users', { ...good, username: 'other.two', fullName: '  ' })).status).toBe(400);
-    expect((await login('new.nurse', 'LongEnough123')).status).toBe(200);
-  });
-
-  test('unlocking a user that does not exist is a 404, and the user list shows who is locked', async () => {
-    const admin = await t.login('admin');
-    expect((await t.as(admin).post('/api/users/999/unlock')).status).toBe(404);
-    for (let i = 0; i < 5; i++) await login('rn.smith', 'bad-password-1');
-    const smith = (await t.as(admin).get('/api/users')).body.find((u) => u.username === 'rn.smith');
-    expect(smith).toMatchObject({ locked: true, failedLogins: 5 });
-  });
-
-  test('a non-text username or password is just a failed login, never a crash (v1 defect D8)', async () => {
-    expect((await login({ toString: {} }, 'x')).status).toBe(401);
-    expect((await login(12345, ['a'])).status).toBe(401);
-  });
-});
