@@ -1,0 +1,10 @@
+node_modules/
+reports/
+coverage/
+.stryker-tmp/
+playwright-report/
+test-results/
+*.db
+*.db-journal
+.DS_Store
+.env

@@ -1,0 +1,29 @@
+== D5 floor instead of ceil (daily total)
+Tests:       1 failed, 168 passed, 169 total
+  ● checkPrescription - one test per rule › every 5 h at 1000 mg -> MAX_DAILY_DOSE blocked: true
+== D11 weight dose not capped at adult dose
+Tests:       1 failed, 168 passed, 169 total
+  ● FR-3 adult or weight-based dose (boundary: 18 years AND 50 kg) › weight-based dose is never more than the adult dose (old defect D11)
+== D6 wristband coerced with Number()
+Tests:       1 failed, 168 passed, 169 total
+  ● SAF-7 wristband: wrong patient is a 422 BLOCK, a non-number is a 400 (no type coercion)
+== D4 raw username stored in audit
+Tests:       3 failed, 166 passed, 169 total
+  ● FR-8 account management by the admin (rest of authService.js) › a non-text username or password is just a failed login, never a crash (v1 defect D8)
+  ● REL-1 robustness: a batch of nasty requests never gives a 500 and the server stays up
+  ● SEC-8 / AUD-2 secrets never stored in plain text › a password typed into the USERNAME box does not end up in the audit log or logs (v1 defect D4)
+== D7 plain object lookup in FSM
+Tests:       3 failed, 166 passed, 169 total
+  ● sneak paths: every other (state, event) pair is invalid › inherited name "__proto__" is not a transition (v1 defect D7)
+  ● sneak paths: every other (state, event) pair is invalid › inherited name "constructor" is not a transition (v1 defect D7)
+  ● sneak paths: every other (state, event) pair is invalid › inherited name "toString" is not a transition (v1 defect D7)
+== NEW: lockout after 6 not 5 (off by one)
+Tests:       2 failed, 167 passed, 169 total
+  ● FR-8 account management by the admin (rest of authService.js) › unlocking a user that does not exist is a 404, and the user list shows who is locked
+  ● SEC-2 account lockout (boundary: 5 failures, 15 minutes) › 4 failures do not lock, the 5th does, and it unlocks after exactly 15 minutes
+== NEW: session idle check > instead of >=
+Tests:       1 failed, 168 passed, 169 total
+  ● SEC-4 sessions › a session survives 29 minutes idle but not 30
+== NEW: admin allowed to read patients
+Tests:       1 failed, 168 passed, 169 total
+  ● SEC-3 role-based access (least privilege) › admin get /api/patients -> 403

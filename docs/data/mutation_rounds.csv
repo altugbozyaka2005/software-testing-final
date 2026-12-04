@@ -1,0 +1,13 @@
+round,file,mutants,killed,timeout,survived,no_coverage,ignored_static,score_pct
+1,safetyChecks.js,189,154,2,31,2,7,82.54
+1,doseCalculator.js,130,108,0,22,0,8,83.08
+1,prescriptionStateMachine.js,40,36,0,4,0,54,90.0
+1,ALL,359,298,2,57,2,,83.57
+2,safetyChecks.js,189,160,2,25,2,7,85.71
+2,doseCalculator.js,130,118,0,12,0,8,90.77
+2,prescriptionStateMachine.js,40,39,0,1,0,54,97.5
+2,ALL,359,317,2,38,2,,88.86
+3,safetyChecks.js,189,166,2,19,2,7,88.89
+3,doseCalculator.js,130,125,0,5,0,8,96.15
+3,prescriptionStateMachine.js,40,39,0,1,0,54,97.5
+3,ALL,359,330,2,25,2,,92.48
