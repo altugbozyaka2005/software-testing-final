@@ -21,7 +21,7 @@ matter most to the stakeholders, and tested those properly with a range of techn
 | LO4 Limitations, targets, statistics | [docs/LO4_Evaluation.md](docs/LO4_Evaluation.md) |
 | LO5 Code review + CI | [docs/LO5_Review_and_CI.md](docs/LO5_Review_and_CI.md) |
 | Acceptance + usability testing | [docs/ACCEPTANCE_AND_USABILITY.md](docs/ACCEPTANCE_AND_USABILITY.md) |
-| Portfolio (3 pages) | [portfolio/Portfolio.pdf](portfolio/Portfolio.pdf) |
+| Portfolio (3 pages) | [portfolio/Portfolio.docx](portfolio/Portfolio.docx) |
 
 Word copies of the LO documents are in [`docs/word/`](docs/word).
 

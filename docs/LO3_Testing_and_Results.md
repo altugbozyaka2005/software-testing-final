@@ -48,8 +48,8 @@ global coverage tends to produce many low-value tests.
 
 ## 3.3 Results
 
-**All 171 Jest cases and all 3 browser tests pass.** CI on `main` is green in all four
-jobs (see the repository's Actions tab and LO5).
+**All 171 Jest cases and all 3 browser tests pass.** CI run #1 on `main` was green in all four
+jobs ([run 47147089865](https://github.com/altugbozyaka2005/software-testing-simple/actions/runs/47147089865)).
 
 ### Coverage of the focus files (`npm run test:coverage`)
 
