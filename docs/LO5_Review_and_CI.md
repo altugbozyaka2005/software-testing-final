@@ -100,10 +100,10 @@ added as a nightly job).
 
 | Run | What I pushed | Expected | Actual |
 |---|---|---|---|
-| [47147089865](https://github.com/altugbozyaka2005/software-testing-simple/actions/runs/47147089865) | The suite on `main` | All green | ✅ all 4 jobs green: static-checks 16 s, tests 30 s, ui-acceptance 15 s, mutation 143 s |
-| [47151313043](https://github.com/altugbozyaka2005/software-testing-simple/actions/runs/47151313043) | Branch `ci-demo-red`: re-inserted the fixed defect **D5** (`Math.floor` instead of `Math.ceil` in the daily total) | `tests` fails; later jobs skipped | ❌ `tests` failed on "every 5 h at 1000 mg → MAX_DAILY_DOSE blocked"; `ui-acceptance` and `mutation` **skipped** |
-| [47151498955](https://github.com/altugbozyaka2005/software-testing-simple/actions/runs/47151498955) | Same branch: code fixed again, but I **deleted the FR-8 account tests** | All tests pass, but the coverage gate fails | ❌ 158/158 tests passed, yet `tests` failed: "`authService.js` coverage threshold for branches (90 %) not met: 71.42 %" |
-| [47154834488](https://github.com/altugbozyaka2005/software-testing-simple/actions/runs/47154834488) | Final suite (with mutation-driven and known-issue tests) on `main` | All green | ✅ all 4 jobs green |
+| [47343311105](https://github.com/altugbozyaka2005/software-testing-final/actions/runs/47343311105) | The suite on `main` | All green | ✅ all 4 jobs green: static-checks 14 s, tests 17 s, ui-acceptance 27 s, mutation 163 s |
+| [47345127401](https://github.com/altugbozyaka2005/software-testing-final/actions/runs/47345127401) | Branch `ci-demo-red`: re-inserted the fixed defect **D5** (`Math.floor` instead of `Math.ceil` in the daily total) | `tests` fails; later jobs skipped | ❌ `tests` failed on "every 5 h at 1000 mg → MAX_DAILY_DOSE blocked"; `ui-acceptance` and `mutation` **skipped** |
+| [47344536798](https://github.com/altugbozyaka2005/software-testing-final/actions/runs/47344536798) | Same branch: code fixed again, but I **deleted the FR-8 account tests** | All tests pass, but the coverage gate fails | ❌ 158/158 tests passed, yet `tests` failed: "`authService.js` coverage threshold for branches (90 %) not met: 71.42 %" |
+| [47344734685](https://github.com/altugbozyaka2005/software-testing-final/actions/runs/47344734685) | Final suite (with mutation-driven and known-issue tests) on `main` | All green | ✅ all 4 jobs green |
 
 The second red run is the important one: a pipeline that only checked "all tests pass" would
 have been **green** after someone deleted tests. The coverage gate catches that. The `ci-demo-red`
